@@ -29,20 +29,6 @@ function ScrambleText() {
   }, []);
 
   useEffect(() => {
-    const handleVisibility = () => {
-      if (document.visibilityState === "hidden") {
-        clearTimers();
-      } else if (document.visibilityState === "visible") {
-        setIndex(0);
-        setDisplayText(words[0]);
-        setIsScrambling(false);
-      }
-    };
-    document.addEventListener("visibilitychange", handleVisibility);
-    return () => document.removeEventListener("visibilitychange", handleVisibility);
-  }, [clearTimers]);
-
-  useEffect(() => {
     clearTimers();
 
     if (index === 0) {
