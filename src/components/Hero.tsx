@@ -20,14 +20,44 @@ function ScrambleText() {
   const [index, setIndex] = useState(0);
   const [displayText, setDisplayText] = useState(words[0]);
   const [isScrambling, setIsScrambling] = useState(false);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  const scramble = useCallback(() => {
+  const clearTimers = useCallback(() => {
+    if (intervalRef.current) { clearInterval(intervalRef.current); intervalRef.current = null; }
+    if (timeoutRef.current) { clearTimeout(timeoutRef.current); timeoutRef.current = null; }
+  }, []);
+
+  useEffect(() => {
+    const handleVisibility = () => {
+      if (document.visibilityState === "hidden") {
+        clearTimers();
+      } else if (document.visibilityState === "visible") {
+        setIndex(0);
+        setDisplayText(words[0]);
+        setIsScrambling(false);
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => document.removeEventListener("visibilitychange", handleVisibility);
+  }, [clearTimers]);
+
+  useEffect(() => {
+    clearTimers();
+
+    if (index === 0) {
+      timeoutRef.current = setTimeout(() => {
+        setIndex(1);
+      }, 3000);
+      return;
+    }
+
     const target = words[index];
     let iteration = 0;
     const totalIterations = target.length * 3;
-    setIsScrambling(true);
 
-    const interval = setInterval(() => {
+    intervalRef.current = setInterval(() => {
+      if (iteration === 0) setIsScrambling(true);
       setDisplayText(
         target
           .split("")
@@ -41,36 +71,18 @@ function ScrambleText() {
 
       iteration++;
       if (iteration > totalIterations) {
-        clearInterval(interval);
+        if (intervalRef.current) clearInterval(intervalRef.current);
+        intervalRef.current = null;
         setDisplayText(target);
         setIsScrambling(false);
+        timeoutRef.current = setTimeout(() => {
+          setIndex((prev) => (prev + 1) % words.length);
+        }, 2500);
       }
     }, 30);
 
-    return () => clearInterval(interval);
-  }, [index]);
-
-  useEffect(() => {
-    if (index === 0) {
-      const nextTimeout = setTimeout(() => {
-        setIndex(1);
-      }, 4000);
-      return () => clearTimeout(nextTimeout);
-    }
-
-    const timeout = setTimeout(() => {
-      const cleanup = scramble();
-      const nextTimeout = setTimeout(() => {
-        setIndex((prev) => (prev + 1) % words.length);
-      }, 2500);
-      return () => {
-        cleanup();
-        clearTimeout(nextTimeout);
-      };
-    }, 50);
-
-    return () => clearTimeout(timeout);
-  }, [index, scramble]);
+    return () => clearTimers();
+  }, [index, clearTimers]);
 
   return (
     <span className="inline-block min-w-[4ch] text-center">
