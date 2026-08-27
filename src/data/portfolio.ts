@@ -25,6 +25,15 @@ export interface Education {
   description?: string;
 }
 
+export interface Experience {
+  role: string;
+  company: string;
+  period: string;
+  description: string;
+  skills: string[];
+  projectSlug?: string;
+}
+
 export interface Certification {
   title: string;
   provider: string;
@@ -52,8 +61,9 @@ export interface ContactInfo {
 export const navLinks: NavLink[] = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
   { label: "Education", href: "#education" },
+  { label: "Professional Experience", href: "#experience" },
+  { label: "Projects", href: "#projects" },
   { label: "Certifications", href: "#certifications" },
   { label: "Techstack", href: "#techstack" },
   { label: "Contact", href: "#contact" },
@@ -237,6 +247,19 @@ export const projects: Project[] = [
     github: "https://github.com/zaydkassimi/AutoLoc",
     demo: "https://auto-location.vercel.app",
   },
+  {
+    title: "Sage X3 Intervention Manager",
+    slug: "sage-x3-intervention-manager",
+    subtitle: "Technical intervention management integrated into Sage X3 V12",
+    type: "Full-Stack",
+    institution: "Inetum",
+    year: "2026",
+    description:
+      "A complete technical intervention management solution integrated into the Sage X3 V12 ERP system, developed during an internship at Inetum. The solution enables employees to create intervention requests, managers to assign or reject them, and technicians to write reports and close interventions. Built with Next.js for the web interface, Auth.js for authentication, Prisma + SQLite for local auth storage, and SOAP Web Services for ERP communication. Business logic implemented in Sage X3 4GL handles the full lifecycle — from creation to closure — with role-based access control across all three user profiles.",
+    highlights: ["Sage X3 V12", "ERP Integration", "SOAP", "4GL", "Next.js", "Auth.js", "Prisma", "Role-Based Access Control", "Full Stack"],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Auth.js", "Prisma", "SQLite", "SOAP", "Sage X3 V12", "4GL"],
+    image: "/img/Sage-X3-Intervention-Manager.png",
+  },
 ];
 
 export const education: Education[] = [
@@ -256,6 +279,27 @@ export const education: Education[] = [
     degree: "Scientific Baccalaureate (Physics)",
     institution: "Hassan Bno Tabit High School",
     period: "2021 — 2022",
+  },
+];
+
+export const experience: Experience[] = [
+  {
+    role: "Sage X3 Developer Intern",
+    company: "Inetum",
+    period: "July — August 2026",
+    description:
+      "Designed and developed a technical intervention management solution integrated into the Sage X3 V12 ERP. Built a modern web interface with Next.js for three user roles (Employee, Manager, Technician), connected to Sage X3 via SOAP Web Services, with 4GL business logic handling the full intervention lifecycle.",
+    skills: [
+      "Sage X3 V12",
+      "4GL",
+      "SOAP Web Services",
+      "Next.js",
+      "Auth.js",
+      "Prisma",
+      "SQLite",
+      "Role-Based Access Control",
+    ],
+    projectSlug: "sage-x3-intervention-manager",
   },
 ];
 
@@ -305,7 +349,7 @@ export const techstack: TechCategory[] = [
   },
   {
     category: "Back-End",
-    items: ["PHP", "Laravel", "Symfony", "Java", "C++", "C#", "Python", "Django", ".NET", "Node.js", "Firebase"],
+    items: ["PHP", "Laravel", "Symfony", "Java", "C++", "C#", "Python", "Django", ".NET", "Node.js", "Firebase", "Auth.js"],
   },
   {
     category: "Mobile",
@@ -322,6 +366,10 @@ export const techstack: TechCategory[] = [
   {
     category: "UI/UX",
     items: ["Figma"],
+  },
+  {
+    category: "ERP / Integration",
+    items: ["Sage X3", "4GL", "SOAP Web Services"],
   },
   {
     category: "Version Control",

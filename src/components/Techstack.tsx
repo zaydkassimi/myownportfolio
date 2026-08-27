@@ -37,10 +37,14 @@ const techIcons: Record<string, string> = {
   XAMPP: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apache/apache-original.svg",
   "MongoDB Compass": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
   Figma: "https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/figma/figma-original.svg",
-  StarUML: "https://proicons.com/icon/107523.svg",
+  StarUML: "/img/Staruml_logo.png",
   Git: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
   GitHub: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
   GitLab: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gitlab/gitlab-original.svg",
+  "Auth.js": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+  "Sage X3": "/img/Sage-X3-logo.png",
+  "4GL": "/img/4gl-logo.jpg",
+  "SOAP Web Services": "/img/icon-soap.png",
 };
 
 function TechCard({ cat, index }: { cat: (typeof techstack)[0]; index: number }) {
