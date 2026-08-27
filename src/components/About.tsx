@@ -175,10 +175,9 @@ export default function About() {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.3, delay: i * 0.03 }}
-                  className={`${raleway.variable} inline-flex items-center gap-1.5 px-3 py-1.5 text-xs md:text-sm font-semibold text-[#1a1a1a]/70 bg-[#1a1a1a]/[0.04] border border-[#1a1a1a]/[0.1] rounded-lg hover:bg-[#1a1a1a]/[0.08] hover:border-[#1a1a1a]/[0.15] transition-all cursor-default md:px-4 md:py-2`}
+                  className={`${raleway.variable} inline-flex items-center gap-1.5 px-3 py-1.5 text-xs md:text-sm font-semibold text-[#1a1a1a]/70 bg-[#1a1a1a]/[0.04] border border-[#1a1a1a]/[0.1] rounded-lg hover:bg-[#1a1a1a]/[0.08] hover:border-[#1a1a1a]/[0.15] transition-all cursor-default md:px-4 md:py-2 whitespace-nowrap`}
                   style={{ fontFamily: "var(--font-raleway)" }}
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#1a1a1a]/25" />
                   {service}
                 </motion.span>
               ))}
