@@ -288,6 +288,20 @@ export const projects: Project[] = [
     image: "/img/m9ila.png",
     github: "https://github.com/zaydkassimi/M9ILA",
   },
+  {
+    title: "TodoManager",
+    slug: "todomanager",
+    subtitle: "Task management with JWT auth and priority tracking",
+    type: "Full-Stack",
+    institution: "",
+    year: "2026",
+    description:
+      "TodoManager is a full-stack task management app — \"Where tasks become tales\" — with a clean, minimal light UI. Key Features: JWT authentication with register/login and 24-hour token expiry, task CRUD, smart filters (All / Active / Completed), a priority system with Low/Medium/High colour badges, due dates with overdue detection and visual warnings, per-user data isolation, and a responsive layout for desktop, tablet and mobile. The React 18 front end (Vite 5, Axios, React Router) talks to a Spring Boot 3.2 REST API secured with Spring Security and JWT, backed by PostgreSQL via Hibernate ORM with BCrypt password hashing.",
+    highlights: ["React 18", "Spring Boot", "JWT Auth", "PostgreSQL", "Vite", "Smart Filters", "Priority Tracking", "Full Stack"],
+    stack: ["React 18", "Vite 5", "Spring Boot 3.2", "Spring Security", "JWT", "PostgreSQL", "Hibernate", "Axios", "Lombok"],
+    image: "/img/todomanager.png",
+    github: "https://github.com/zaydkassimi/TodoManager",
+  },
 ];
 
 export const education: Education[] = [
