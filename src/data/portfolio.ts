@@ -274,6 +274,20 @@ export const projects: Project[] = [
     image: "/img/taskflow.png",
     github: "https://github.com/zaydkassimi/TaskFlow",
   },
+  {
+    title: "M9ila",
+    slug: "m9ila",
+    subtitle: "Bilingual restaurant website & admin dashboard",
+    type: "Full-Stack",
+    institution: "",
+    year: "2026",
+    description:
+      "M9ila is a bilingual (French/Arabic) restaurant website and admin dashboard for a fast food restaurant in Casablanca, Morocco. The public site features a responsive landing page with hero, menu, about, delivery, gallery, testimonials and contact sections, full RTL layout support, an AI-powered chatbot for customer questions, online ordering with cart and checkout, and SEO optimization. The admin dashboard manages products, categories, orders, contacts, settings and admin users, backed by security hardening with rate limiting, brute-force lockout, CSP and HSTS headers, and CSRF protection.",
+    highlights: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "NextAuth", "Bilingual FR/AR", "RTL", "AI Chatbot", "Admin Dashboard"],
+    stack: ["Next.js 14", "TypeScript", "Tailwind CSS", "shadcn/ui", "Framer Motion", "Prisma", "PostgreSQL", "NextAuth.js", "Zod", "Nodemailer"],
+    image: "/img/m9ila.png",
+    github: "https://github.com/zaydkassimi/M9ILA",
+  },
 ];
 
 export const education: Education[] = [
