@@ -1,6 +1,6 @@
 # M9ila Project Addition Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Add M9ila (https://github.com/zaydkassimi/M9ILA) as a new Full-Stack project card in the portfolio, with a real screenshot of the running site.
 
@@ -16,7 +16,7 @@
 - `Project` interface (in `src/data/portfolio.ts`): `title, slug, subtitle, type: "Front-End" | "Full-Stack" | "Back-End" | "Mobile", institution, year, description, highlights: string[], stack: string[], image?, github?, demo?`.
 - Array order stays chronological (oldest → newest): M9ila goes **last** (after TaskFlow).
 - Images live in `public/img/` and are referenced as `/img/<file>`.
-- **No `demo` field** — the design doc planned `https://m9ila.vercel.app`, but that deployment returns 404 (verified). A dead demo link is worse than none; deviation recorded in the ledger.
+- **No `demo` field** — the design doc planned `https://m9ila.vercel.app`, but that deployment returns 404 (verified). A dead demo link is worse than none; deviation recorded in the spec's Amendments section (`docs/superpowers/specs/2026-12-05-m9ila-project-addition-design.md`).
 - Do not modify any existing project entry.
 - M9ila local admin (seeded): `admin@m9ila.com` / `M9ilaAdmin123!`.
 - Temp working dir for the M9ila clone: `C:\Users\Zayd\AppData\Local\Temp\opencode\M9ILA` (already-approved temp location).
@@ -73,12 +73,12 @@ npm run db:seed
 
 Expected: schema in sync; seed prints `DEFAULT ADMIN PASSWORD: M9ilaAdmin123!` and `Seed completed successfully` (6 categories, 22 products, settings seeded).
 
-- [ ] **Step 5: Start the Next.js dev server (background)**
+- [x] **Step 5: Start the Next.js dev server (background)**
 
 Run in the clone root: `npm run dev` (background).
 Expected: `http://localhost:3000` responds (any status; the app is up).
 
-- [ ] **Step 6: Capture the landing page screenshot**
+- [x] **Step 6: Capture the landing page screenshot**
 
 Using the chrome-devtools headless browser tools:
 1. Navigate to `http://localhost:3000`.
@@ -87,12 +87,12 @@ Using the chrome-devtools headless browser tools:
 
 Expected: PNG bytes of the **public landing page** (not a login page, not an error page).
 
-- [ ] **Step 7: Save screenshot as `public/img/m9ila.png`**
+- [x] **Step 7: Save screenshot as `public/img/m9ila.png`**
 
 Write the captured PNG to `C:\Users\Zayd\Documents\Believe in yourself\myownportfolio\public\img\m9ila.png`.
 Expected: file exists, is a valid PNG (starts with `89 50 4E 47`), visually shows the M9ila site — open/inspect it.
 
-- [ ] **Step 8: Commit the screenshot**
+- [x] **Step 8: Commit the screenshot**
 
 ```bash
 git add public/img/m9ila.png
@@ -146,7 +146,7 @@ Insert before `</urlset>`:
 
 Expected: matches the existing per-project pattern exactly.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/data/portfolio.ts public/sitemap.xml
@@ -162,17 +162,17 @@ git commit -m "Add M9ila project to portfolio"
 **Interfaces:**
 - Consumes: M9ila entry from Task 2.
 
-- [ ] **Step 1: Build**
+- [x] **Step 1: Build**
 
 Run: `npm run build`
 Expected: exit 0, no TypeScript errors; 14 project detail pages pre-rendered (13 existing + m9ila).
 
-- [ ] **Step 2: Lint**
+- [x] **Step 2: Lint**
 
 Run: `npm run lint`
 Expected: exit 0 (no new warnings/errors from touched files; the pre-existing `Experience.tsx` warning may remain).
 
-- [ ] **Step 3: Visual verification (dev server + headless browser)**
+- [x] **Step 3: Visual verification (dev server + headless browser)**
 
 With chrome-devtools check:
 1. Homepage `/#projects` → exactly two featured cards, **M9ila is one of them**, screenshot image renders (not the placeholder icon).
@@ -181,17 +181,17 @@ With chrome-devtools check:
 
 Expected: all three pass.
 
-- [ ] **Step 4: Commit the docs (design + plan)**
+- [x] **Step 4: Commit the docs (design + plan)**
 
 ```bash
 git add docs/
 git commit -m "Add design doc and implementation plan for M9ila addition"
 ```
 
-- [ ] **Step 5: Whole-branch review + push**
+- [x] **Step 5: Whole-branch review + push**
 
 Fresh-context code review of the full diff; then `git push origin main` (user's standing preference from the TaskFlow round).
 
-- [ ] **Step 6: Cleanup (after verification)**
+- [x] **Step 6: Cleanup (after verification)**
 
 Stop the M9ila dev server, `docker rm -f m9ila-db`. Leave the clone in temp (harmless) or delete it.

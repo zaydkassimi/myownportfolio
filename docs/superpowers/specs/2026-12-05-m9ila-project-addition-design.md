@@ -36,6 +36,13 @@ Add **M9ila** (https://github.com/zaydkassimi/M9ILA) as a new project in the por
 - **Sitemap:** add `https://zaydkassimi.me/projects/m9ila` matching the existing `changefreq`/`priority` pattern.
 - **Placement:** append after TaskFlow; homepage features update automatically via existing `slice(-2)`.
 
+## Amendments (2026-12-05, during execution)
+
+Two decisions above were superseded during execution; this section is the authoritative record:
+
+- **Screenshot source:** approach 1 (capture the live `m9ila.vercel.app`) was *chosen at design time*, but that deployment returns HTTP 404 — verified twice on 2026-12-05 before any work started. **Approach 2 was executed instead:** cloned the repo, ran it locally (Docker Postgres on port 15433 + seeded Next.js dev server), captured the public landing page with headless Chrome as a full-page shot cropped to 1425×900 (the tool's viewport capture returned stale frames, so the full-page path was used; 1425×900 is within 1% of the 16:10 card aspect).
+- **Demo link:** `demo: https://m9ila.vercel.app` above is **not shipped** — the entry has no `demo` field, because a dead demo link is worse than none (recorded in the plan's Global Constraints). If the deployment is restored, re-adding it is a one-line change: `demo: "https://m9ila.vercel.app"` in `src/data/portfolio.ts`.
+
 ## What's left to the builder
 
 Execute: capture screenshot, add data entry + sitemap, verify with build/lint/visual checks, commit per task, fresh whole-branch review, push (user's standing preference from the TaskFlow round).
