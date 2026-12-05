@@ -50,7 +50,7 @@ export default function Projects() {
         </ScrollAnimation>
 
         <div className="grid md:grid-cols-2 gap-6 md:gap-8 mb-10 md:mb-12 items-stretch">
-          {projects.slice(0, 2).map((project, i) => (
+          {projects.slice(-2).map((project, i) => (
             <ScrollAnimation key={project.title} delay={i * 0.15}>
               <Link href={`/projects/${project.slug}`} className="group cursor-pointer flex flex-col h-full block">
                 <BrowserMockup>
