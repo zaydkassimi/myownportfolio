@@ -260,6 +260,20 @@ export const projects: Project[] = [
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Auth.js", "Prisma", "SQLite", "SOAP", "Sage X3 V12", "4GL"],
     image: "/img/Sage-X3-Intervention-Manager.png",
   },
+  {
+    title: "TaskFlow",
+    slug: "taskflow",
+    subtitle: "Collaborative project management platform",
+    type: "Full-Stack",
+    institution: "",
+    year: "2026",
+    description:
+      "TaskFlow is a full-stack project management platform that helps teams organise projects, assign tasks, track progress across a Kanban board, and stay in sync through comments and an activity feed. It pairs a Spring Boot REST API with a modern Next.js front end and is designed around role-based access control. Key Features: JWT authentication with a rotating httpOnly refresh token and BCrypt password hashing, three-role access control (Admin, Manager, Member) enforced at controller and service layers, projects with lifecycle status and member lists, tasks moving through a four-stage workflow (TODO, IN_PROGRESS, IN_REVIEW, DONE) with priority, due dates, assignees and status/priority/assignee filtering, task comments, a per-project activity feed recording key events, a personal dashboard summarising projects and task counts, and a responsive Next.js 16 UI with authentication flows, project views, a Kanban board and admin pages. The schema is versioned with Flyway, and the backend is tested with JUnit 5, Mockito, MockMvc and Testcontainers.",
+    highlights: ["Spring Boot", "Java 21", "Next.js 16", "TypeScript", "PostgreSQL", "JWT Auth", "Role-Based Access Control", "Kanban Board", "Full Stack"],
+    stack: ["Java 21", "Spring Boot 4.1", "Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "PostgreSQL 17", "JWT", "Docker"],
+    image: "/img/taskflow.png",
+    github: "https://github.com/zaydkassimi/TaskFlow",
+  },
 ];
 
 export const education: Education[] = [
