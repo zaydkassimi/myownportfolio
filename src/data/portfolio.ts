@@ -361,6 +361,36 @@ export const experience: Experience[] = [
 
 export const certifications: Certification[] = [
   {
+    title: "AZ-400 DevOps",
+    provider: "Coursera",
+    year: "2026",
+    image: "/img/AZ-400 DevOps.png",
+  },
+  {
+    title: "Agile Project Management",
+    provider: "Google",
+    year: "2026",
+    image: "/img/Agile Project Management.png",
+  },
+  {
+    title: "React Basics",
+    provider: "Meta",
+    year: "2025",
+    image: "/img/React Basics.png",
+  },
+  {
+    title: "React Native",
+    provider: "Meta",
+    year: "2025",
+    image: "/img/React Native.png",
+  },
+  {
+    title: "Successful Negotiation",
+    provider: "University of Michigan",
+    year: "2025",
+    image: "/img/Successful Negotiation.png",
+  },
+  {
     title: "Software Engineering: Software Design and Project Management",
     provider: "Coursera | University of Alberta",
     year: "2025",
