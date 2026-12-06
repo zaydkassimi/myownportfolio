@@ -18,7 +18,8 @@ const services = [
   "UI/UX Design", "REST API Development", "Database Design",
   "Responsive Design", "E-Commerce Solutions", "SaaS Development",
   "AI Integration", "Dashboard & Analytics", "Version Control & Deployment",
-  "ERP Integration (Sage X3)", "4GL Programming", "SOAP Web Services", "Role-Based Access Control",
+  "ERP Integration (Sage X3, Odoo)", "4GL Programming", "SOAP Web Services", "Role-Based Access Control",
+  "Microservices Architecture", "AI Chatbot Development", "DevOps & CI/CD", "Data Analysis & Machine Learning",
 ];
 
 function ContentLine() {

@@ -431,19 +431,19 @@ export const certifications: Certification[] = [
 export const techstack: TechCategory[] = [
   {
     category: "Front-End",
-    items: ["HTML5", "CSS3", "JavaScript (ES6+)", "React.js", "Next.js", "Angular", "Bootstrap", "WordPress"],
+    items: ["HTML5", "CSS3", "JavaScript (ES6+)", "React.js", "Next.js", "Angular", "Bootstrap", "WordPress", "TypeScript", "Tailwind CSS"],
   },
   {
     category: "Back-End",
-    items: ["PHP", "Laravel", "Symfony", "Java", "C++", "C#", "Python", "Django", ".NET", "Node.js", "Firebase", "Auth.js"],
+    items: ["PHP", "Laravel", "Symfony", "Java", "C++", "C#", "Python", "Django", ".NET", "Node.js", "Firebase", "Auth.js", "Spring Boot", "Spring Security", "Microservices", "Spring Cloud", "Apache Kafka", "Express.js", "Prisma ORM", "JWT"],
   },
   {
     category: "Mobile",
-    items: ["React Native", "Flutter", "Kotlin"],
+    items: ["React Native", "Flutter", "Kotlin", "Dart"],
   },
   {
     category: "Databases",
-    items: ["MySQL", "SQLite", "Firestore", "MongoDB", "Oracle"],
+    items: ["MySQL", "SQLite", "Firestore", "MongoDB", "Oracle", "PostgreSQL", "SQL Server", "PL/SQL"],
   },
   {
     category: "Dev Tools",
@@ -455,11 +455,19 @@ export const techstack: TechCategory[] = [
   },
   {
     category: "ERP / Integration",
-    items: ["Sage X3", "4GL", "SOAP Web Services"],
+    items: ["Sage X3", "4GL", "SOAP Web Services", "Odoo"],
   },
   {
     category: "Version Control",
     items: ["Git", "GitHub", "GitLab"],
+  },
+  {
+    category: "AI & Data",
+    items: ["Spring AI", "Machine Learning", "Big Data", "RAG", "Data Exploration"],
+  },
+  {
+    category: "DevOps",
+    items: ["Docker", "Kubernetes", "Azure DevOps", "CI/CD", "Linux"],
   },
 ];
 
