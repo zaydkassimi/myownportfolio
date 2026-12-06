@@ -435,7 +435,7 @@ export const techstack: TechCategory[] = [
   },
   {
     category: "Back-End",
-    items: ["PHP", "Laravel", "Symfony", "Java", "C++", "C#", "Python", "Django", ".NET", "Node.js", "Firebase", "Auth.js", "Spring Boot", "Spring Security", "Microservices", "Spring Cloud", "Apache Kafka", "Express.js", "Prisma ORM", "JWT"],
+    items: ["PHP", "Laravel", "Symfony", "Java", "C++", "C#", "Python", "Django", ".NET", "Node.js", "Firebase", "Auth.js", "Spring (Boot, Security, Cloud)", "Microservices", "Apache Kafka", "Express.js", "Prisma ORM", "JWT"],
   },
   {
     category: "Mobile",
