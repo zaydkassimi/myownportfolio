@@ -302,6 +302,20 @@ export const projects: Project[] = [
     image: "/img/todomanager.png",
     github: "https://github.com/zaydkassimi/TodoManager",
   },
+  {
+    title: "Knowledge & Skills Hub",
+    slug: "knowledge-skills-hub",
+    subtitle: "Educational management with role-based access control",
+    type: "Full-Stack",
+    institution: "",
+    year: "2026",
+    description:
+      "Knowledge & Skills Hub is a comprehensive educational management system for institutions, built around role-based access control with six roles — Admin, Teacher, Student, Parent, HR Manager and Branch Manager. Key Features: complete user lifecycle management, HR records with leave requests and analytics, multi-branch management, student waiting list and enrollment, assignment creation/submission/grading, online class scheduling, student progress tracking, Google Sheets data synchronization, and a full reports & analytics system. The Next.js 14 front end (React, TypeScript, TailwindCSS) talks to an Express.js REST API secured with JWT authentication, backed by PostgreSQL.",
+    highlights: ["Role-Based Access", "Next.js 14", "Express", "Assignments", "Online Classes", "HR Analytics", "Reports", "PostgreSQL"],
+    stack: ["Next.js 14", "React", "TypeScript", "TailwindCSS", "Express", "Node.js", "PostgreSQL", "JWT"],
+    image: "/img/knowledge-skills-hub.png",
+    github: "https://github.com/zaydkassimi/knowledge-skills-hub",
+  },
 ];
 
 export const education: Education[] = [
