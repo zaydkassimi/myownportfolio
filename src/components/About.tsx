@@ -73,13 +73,13 @@ export default function About() {
           <div className="grid md:grid-cols-[350px_1px_1fr] gap-6 md:gap-8 items-center">
             <motion.div
               style={{ opacity: photo1Opacity, x: photo1X }}
-              className="relative w-full aspect-[16/10] overflow-hidden rounded-xl"
+              className="relative w-full aspect-square overflow-hidden rounded-xl"
             >
               <Image
                 src="/img/My Image 3.PNG"
                 alt={personalInfo.name}
                 fill
-                className="object-cover object-[center_20%]"
+                className="object-cover object-center"
                 sizes="(max-width: 768px) 100vw, 350px"
               />
             </motion.div>
