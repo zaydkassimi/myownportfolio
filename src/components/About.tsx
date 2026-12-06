@@ -76,7 +76,7 @@ export default function About() {
               className="relative w-full aspect-[16/10] overflow-hidden rounded-xl"
             >
               <Image
-                src="/img/kassimi zayd.png"
+                src="/img/My Image 3.PNG"
                 alt={personalInfo.name}
                 fill
                 className="object-cover object-[center_20%]"
