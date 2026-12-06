@@ -316,6 +316,28 @@ export const projects: Project[] = [
     image: "/img/portfolio.png",
     github: "https://github.com/zaydkassimi/myownportfolio",
   },
+  {
+    title: "E-Bank Microservices",
+    slug: "ebank-microservices",
+    subtitle: "Distributed e-banking system with Eureka discovery, API gateway & AI bot",
+    type: "Back-End",
+    institution: "",
+    year: "2026",
+    description:
+      "A distributed e-banking system built with Spring Boot 3.4 and Spring Cloud, split into five independently running services registered on a Netflix Eureka server: discovery, customer, ebank, gateway and ebank-bot. customer-service manages customers with Spring Data JPA and an in-memory H2 database, ebank-service exposes bank accounts through OpenFeign with Resilience4j circuit-breaker fallbacks, and a reactive Spring Cloud Gateway routes traffic dynamically via Eureka. ebank-bot adds a Telegram and Discord assistant powered by Spring AI and MCP. The Eureka dashboard screenshot shows all five services registered and UP, proving the full architecture running end to end.",
+    highlights: [
+      "Spring Cloud",
+      "Netflix Eureka",
+      "OpenFeign",
+      "Resilience4j",
+      "Spring Cloud Gateway",
+      "Spring AI",
+      "Microservices",
+    ],
+    stack: ["Java", "Spring Boot", "Spring Cloud", "Eureka", "OpenFeign", "Resilience4j", "H2", "Spring AI", "MCP"],
+    image: "/img/ebank-microservices.png",
+    github: "https://github.com/zaydkassimi/ebank-microservices-spring-cloud",
+  },
 ];
 
 export const education: Education[] = [
