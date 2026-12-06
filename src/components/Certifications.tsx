@@ -4,8 +4,9 @@ import { certifications } from "@/data/portfolio";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
-function CertCard({ cert, index }: { cert: (typeof certifications)[0]; index: number }) {
+export function CertCard({ cert, index }: { cert: (typeof certifications)[0]; index: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-40px" });
 
@@ -82,10 +83,25 @@ export default function Certifications() {
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-5">
-          {certifications.map((cert, i) => (
+          {certifications.slice(0, 3).map((cert, i) => (
             <CertCard key={cert.title} cert={cert} index={i} />
           ))}
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mt-8 md:mt-12 flex justify-center"
+        >
+          <Link
+            href="/certifications"
+            className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#1a1a1a] text-white text-sm font-medium tracking-wide rounded-full hover:bg-[#1a1a1a]/80 transition-colors"
+          >
+            View all Certifications
+          </Link>
+        </motion.div>
       </div>
     </section>
   );
