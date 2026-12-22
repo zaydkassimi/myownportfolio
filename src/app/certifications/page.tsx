@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import { certifications } from "@/data/portfolio";
-import { CertCard } from "@/components/Certifications";
+import { CertCard } from "@/components/CertCard";
 import ScrollToTop from "@/components/ScrollToTop";
 
 export default function CertificationsPage() {
