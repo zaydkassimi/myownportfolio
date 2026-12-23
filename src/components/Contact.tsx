@@ -10,7 +10,7 @@ const RATE_LIMIT_MS = 60000;
 const SEND_TIMEOUT_MS = 30000;
 // Web3Forms — access keys are designed to be exposed in client-side code
 const WEB3FORMS_URL = "https://api.web3forms.com/submit";
-const WEB3FORMS_ACCESS_KEY = "3c5367e8-b9af-4ef1-8399-225f7b944788";
+const WEB3FORMS_ACCESS_KEY = "73c3df76-fe8c-4de1-8265-8d34687bc4a6";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
