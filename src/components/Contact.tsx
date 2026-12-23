@@ -7,7 +7,9 @@ import { useRef } from "react";
 import { contactInfo } from "@/data/portfolio";
 
 const RATE_LIMIT_MS = 60000;
-const FORMSUBMIT_URL = "https://formsubmit.co/zaydkassiimi@gmail.com";
+const SEND_TIMEOUT_MS = 30000;
+// FormSubmit's JSON endpoint (plain endpoint returns HTML, even with Accept: application/json)
+const FORMSUBMIT_URL = "https://formsubmit.co/ajax/zaydkassiimi@gmail.com";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -17,6 +19,7 @@ export default function Contact() {
   });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error" | "rate-limited">("idle");
   const [errors, setErrors] = useState<{ name?: string; email?: string; message?: string }>({});
+  const [sendError, setSendError] = useState<string | null>(null);
   const lastSubmitTime = useRef<number>(0);
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
@@ -60,7 +63,11 @@ export default function Contact() {
 
     if (!validate()) return;
     setStatus("sending");
+    setSendError(null);
     lastSubmitTime.current = now;
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), SEND_TIMEOUT_MS);
 
     try {
       const res = await fetch(FORMSUBMIT_URL, {
@@ -74,19 +81,39 @@ export default function Contact() {
           _captcha: "false",
           _template: "table",
         }),
+        signal: controller.signal,
       });
 
-      if (res.ok) {
+      // /ajax/ responds with JSON: { success: "true"|"false", message }
+      // HTTP 200 alone does NOT mean the mail was sent (e.g. unactivated form).
+      let data: { success?: string | boolean; message?: string } = {};
+      try {
+        data = await res.json();
+      } catch {
+        data = {};
+      }
+
+      if (res.ok && (data.success === true || data.success === "true")) {
         setStatus("sent");
         setFormData({ name: "", email: "", message: "" });
         setTimeout(() => setStatus("idle"), 4000);
       } else {
+        console.error("Contact form:", res.status, data.message ?? "non-JSON response");
         setStatus("error");
+        setSendError("Couldn't send your message. Please try again in a minute.");
         setTimeout(() => setStatus("idle"), 4000);
       }
     } catch {
+      console.error("Contact form: request failed or timed out after", SEND_TIMEOUT_MS, "ms");
       setStatus("error");
+      setSendError(
+        controller.signal.aborted
+          ? "Sending took too long. Please try again."
+          : "Couldn't reach the mail service. Please try again."
+      );
       setTimeout(() => setStatus("idle"), 4000);
+    } finally {
+      clearTimeout(timeoutId);
     }
   };
 
@@ -302,6 +329,9 @@ export default function Contact() {
                     ? "Wait 1min..."
                     : "submit()"}
                 </button>
+                {sendError && status !== "sending" && status !== "sent" && (
+                  <p className="text-[#f44747] text-xs mt-3">{sendError}</p>
+                )}
                 <p className="text-[#6a9955] text-xs mt-3">
                   {"}"}
                 </p>
