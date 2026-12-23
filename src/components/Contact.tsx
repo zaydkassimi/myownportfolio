@@ -8,8 +8,9 @@ import { contactInfo } from "@/data/portfolio";
 
 const RATE_LIMIT_MS = 60000;
 const SEND_TIMEOUT_MS = 30000;
-// FormSubmit's JSON endpoint (plain endpoint returns HTML, even with Accept: application/json)
-const FORMSUBMIT_URL = "https://formsubmit.co/ajax/zaydkassiimi@gmail.com";
+// Web3Forms — access keys are designed to be exposed in client-side code
+const WEB3FORMS_URL = "https://api.web3forms.com/submit";
+const WEB3FORMS_ACCESS_KEY = "3c5367e8-b9af-4ef1-8399-225f7b944788";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -70,22 +71,22 @@ export default function Contact() {
     const timeoutId = setTimeout(() => controller.abort(), SEND_TIMEOUT_MS);
 
     try {
-      const res = await fetch(FORMSUBMIT_URL, {
+      const res = await fetch(WEB3FORMS_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New message from ${formData.name} — Portfolio Contact`,
           name: formData.name,
           email: formData.email,
           message: formData.message,
-          _subject: `New message from ${formData.name} — Portfolio Contact`,
-          _captcha: "false",
-          _template: "table",
+          botcheck: false,
         }),
         signal: controller.signal,
       });
 
-      // /ajax/ responds with JSON: { success: "true"|"false", message }
-      // HTTP 200 alone does NOT mean the mail was sent (e.g. unactivated form).
+      // Web3Forms responds with JSON: { success: true|false, message }.
+      // HTTP 200 alone does NOT mean the mail was accepted.
       let data: { success?: string | boolean; message?: string } = {};
       try {
         data = await res.json();
